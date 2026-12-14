@@ -1,0 +1,18 @@
+{
+  "holdout_rmse": 0.0016258549876511097,
+  "holdout_mae": 0.001154912868514657,
+  "pde_residual_rmse": 0.01616540737450123,
+  "boundary_rmse": 1.915664959994956e-08,
+  "initial_condition_rmse": 0.0,
+  "estimated_alpha": 0.11753188818693161,
+  "synthetic_reference_alpha": 0.12,
+  "alpha_relative_error_percent": 2.0567598442236545,
+  "holdout_samples": 1500,
+  "epochs": 1000,
+  "collocation_points_per_epoch": 512,
+  "training_sensors": 500,
+  "device_used": "cpu",
+  "training_seconds": 10.79,
+  "model_version": 2,
+  "problem_type": "synthetic_2d_transient_heat_equation"
+}
