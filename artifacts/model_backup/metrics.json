@@ -1,0 +1,8 @@
+{
+  "holdout_rmse": 0.01815069280564785,
+  "holdout_mae": 0.015310084447264671,
+  "estimated_alpha": 0.11627213656902313,
+  "synthetic_reference_alpha": 0.12,
+  "epochs": 1000,
+  "device_used": "cpu"
+}
