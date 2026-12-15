@@ -1,5 +1,6 @@
-numpy>=1.24
-pandas>=2.0
-plotly>=5.18
-streamlit>=1.32
-torch>=2.1
+# AeroTwin 3D Thermal Digital Twin dependencies
+numpy>=1.26,<3
+pandas>=2.1,<4
+plotly>=5.19,<7
+streamlit>=1.32,<2
+torch>=2.2,<3

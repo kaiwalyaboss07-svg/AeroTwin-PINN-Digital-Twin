@@ -1,37 +1,19 @@
-# AeroTwin 3D Thermal Digital Twin — Integrated Final Package
+# AeroTwin | 3D Thermal Digital Twin
 
-## What this version adds
+Streamlit dashboard for an academic Physics-Informed Neural Network (PINN) prototype. It predicts a **synthetic, normalized 2-D transient heat field** and maps that field onto an illustrative 3-D turbine-like blade surface.
 
-This package upgrades the Version 2 PINN dashboard with an interactive 3-D
-parametric turbine-like blade visualization. The existing 2-D PINN temperature
-field is queried at normalized chord/span coordinates and mapped onto the
-blade's upper and lower surfaces.
+## Project files
 
-### Files
-
-- `app.py` — Streamlit dashboard with interactive 3-D blade, point prediction,
-  2-D field, error map, physics audit, training metrics and convergence plots.
-- `turbine_geometry.py` — tapered/twisted NACA-0012-inspired illustrative blade.
-- `pinn.py` — PINN architecture and heat-equation residual.
-- `data.py` — synthetic data and analytical reference solution.
-- `train.py` — model training, evaluation, checkpoint and metrics.
+- `app.py` — Streamlit dashboard, 3-D blade visualization, point prediction, 2-D field, error map, physics audit and metrics.
+- `turbine_geometry.py` — parametric tapered/twisted NACA-0012-inspired illustrative blade geometry.
+- `pinn.py` — PyTorch PINN and automatic-differentiation heat-equation residual.
+- `data.py` — synthetic observations, analytical solution and sampling utilities.
+- `train.py` — model training, evaluation and artifact saving.
 - `requirements.txt` — Python dependencies.
 
-## Important scientific scope
+## Run on Windows (VS Code / PowerShell)
 
-This is **not** a real 3-D turbine CFD or conjugate heat-transfer solver.
-The blade is a parametric visualization, not an actual turbine CAD model.
-The 2-D synthetic heat-equation PINN field is mapped onto its surface for
-demonstration. No measured turbine sensor data, actual turbine material
-properties, validated operating boundary conditions, or experimental
-validation are included.
-
-Do not claim the displayed values are real turbine temperatures or that the
-model is validated for aerospace design or operational decisions.
-
-## Windows setup
-
-Open PowerShell in the extracted project folder:
+Open the terminal in the folder containing `app.py`, then run these commands:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -40,46 +22,85 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If activation is blocked in the current PowerShell window:
+If PowerShell blocks environment activation, run this once in the same terminal and activate again:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-## Training
-
-If you already have a Version 2 checkpoint from the previous package, keep
-your `artifacts` folder and do not retrain just to see the new 3-D view.
-
-If no compatible Version 2 checkpoint exists, train once:
+### Train the model (only if you do not already have a Version 2 checkpoint)
 
 ```powershell
 python train.py --epochs 1000 --collocation 512
 ```
 
-This creates:
+Training creates the `artifacts` folder containing:
 
-- `artifacts/aerotwin_pinn.pt`
-- `artifacts/metrics.json`
-- `artifacts/training_history.json`
+- `aerotwin_pinn.pt` — trained model checkpoint
+- `metrics.json` — evaluation metrics
+- `training_history.json` — training loss history
 
-## Run dashboard
+Keep this `artifacts` folder alongside `app.py`. The dashboard requires a Version 2 checkpoint and metrics file.
+
+### Start the dashboard
 
 ```powershell
 streamlit run app.py
 ```
 
-Open `http://localhost:8501`.
+Open the local address printed by Streamlit, usually `http://localhost:8501`.
 
-## How to use the 3-D blade view
+## Fix for `ModuleNotFoundError: No module named 'plotly'`
 
-- Rotate: click and drag.
-- Zoom: use the mouse wheel or trackpad.
-- Inspect: hover over the surface.
-- Change normalized time to see the mapped temperature field evolve.
-- Adjust root chord, span, taper, sweep and twist to explore the illustrative
-  geometry.
+This means the packages were not installed in the Python environment running Streamlit. Activate `.venv` in the VS Code terminal and run:
 
-The geometry parameters are visualization controls, not measured turbine
-design specifications.
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Then start Streamlit again:
+
+```powershell
+python -m streamlit run app.py
+```
+
+## GitHub upload
+
+From the project folder, check whether the repository remote is already configured:
+
+```powershell
+git remote -v
+```
+
+If it is already your AeroTwin repository, commit and push the changes:
+
+```powershell
+git add .
+git commit -m "Upgrade AeroTwin 3D thermal digital twin dashboard"
+git push
+```
+
+If no remote is configured, create an empty GitHub repository first, then connect it using the repository URL shown by GitHub:
+
+```powershell
+git init
+git add .
+git commit -m "Initial AeroTwin 3D thermal digital twin"
+git branch -M main
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+git push -u origin main
+```
+
+For a deployable Streamlit app, include the `artifacts` folder in the repository after training. Do not upload `.venv`, `.env`, or `.streamlit/secrets.toml`.
+
+## Streamlit Community Cloud deployment
+
+1. Push the project to GitHub, including `requirements.txt` and the trained `artifacts` folder.
+2. Open Streamlit Community Cloud and choose **Create app**.
+3. Select the AeroTwin GitHub repository, branch `main`, and main file path `app.py` (or `AeroTwin_3D_Final/app.py` if the repository contains the enclosing folder).
+4. Deploy. Streamlit installs dependencies from `requirements.txt`.
+
+## Scientific scope and limitations
+
+This is **not** a validated 3-D turbine CFD or conjugate heat-transfer solver. The blade is a parametric visualization, not actual turbine CAD. The PINN solves a synthetic normalized 2-D heat equation and maps the output onto the illustrative blade surface. It does not use measured turbine sensor data, real material properties, validated operating boundary conditions, or experimental/CFD validation. Do not present its outputs as real turbine temperatures or as validated for aerospace design or operational decisions.

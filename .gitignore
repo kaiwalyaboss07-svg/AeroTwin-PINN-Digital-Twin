@@ -1,26 +1,23 @@
-__pycache__/
-.venv/
-venv/
-*.pyc
-.DS_Store
-artifacts/*.pt
-artifacts/*.json
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+.Python
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
+env/
 
-# VS Code
+# Editors / OS
 .vscode/
-
-# Temporary files
-*.log
+.idea/
 .DS_Store
+Thumbs.db
 
 # Secrets
+.streamlit/secrets.toml
 .env
-.env.*
-!.env.example
+
+# Logs
+*.log

@@ -12,7 +12,7 @@
   "collocation_points_per_epoch": 512,
   "training_sensors": 500,
   "device_used": "cpu",
-  "training_seconds": 10.79,
+  "training_seconds": 15.47,
   "model_version": 2,
   "problem_type": "synthetic_2d_transient_heat_equation"
 }
