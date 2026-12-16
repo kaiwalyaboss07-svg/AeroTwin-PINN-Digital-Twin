@@ -14,6 +14,7 @@ from data import analytical_temperature
 from pinn import PINN, heat_equation_residual
 from train import train
 from turbine_geometry import build_blade_surface, map_temperature_to_blade
+from thermal_monitoring import render_thermal_monitoring
 
 st.set_page_config(
     page_title="AeroTwin | 3D Thermal Digital Twin",
@@ -318,3 +319,4 @@ st.download_button(
     file_name="aerotwin_metrics.json",
     mime="application/json",
 )
+render_thermal_monitoring(model, device)
