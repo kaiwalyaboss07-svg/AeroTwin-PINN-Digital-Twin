@@ -1,4 +1,4 @@
-```python
+
 """
 AeroTwin - Thermal Monitoring and Analysis Module
 Provides temperature monitoring, thermal statistics,
