@@ -15,6 +15,7 @@ from pinn import PINN, heat_equation_residual
 from train import train
 from turbine_geometry import build_blade_surface, map_temperature_to_blade
 from thermal_monitoring import render_thermal_monitoring
+from thermal_anomaly import render_thermal_anomaly_detection
 
 st.set_page_config(
     page_title="AeroTwin | 3D Thermal Digital Twin",
@@ -320,3 +321,4 @@ st.download_button(
     mime="application/json",
 )
 render_thermal_monitoring(model, device)
+render_thermal_anomaly_detection(model, device)
