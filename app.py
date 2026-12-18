@@ -16,12 +16,15 @@ from train import train
 from turbine_geometry import build_blade_surface, map_temperature_to_blade
 from thermal_monitoring import render_thermal_monitoring
 from thermal_anomaly import render_thermal_anomaly_detection
+from ui_theme import apply_aerotwin_theme, render_aerotwin_header
 
 st.set_page_config(
     page_title="AeroTwin | 3D Thermal Digital Twin",
     page_icon="✈️",
     layout="wide",
 )
+apply_aerotwin_theme()
+render_aerotwin_header()
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / "artifacts"
