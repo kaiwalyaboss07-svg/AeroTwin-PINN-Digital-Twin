@@ -287,29 +287,86 @@ def apply_aerotwin_theme():
 
 
 def render_aerotwin_header():
+    import streamlit.components.v1 as components
 
-    st.markdown("""
-    <div class="aerotwin-hero">
+    components.html("""
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: transparent;
+        }
 
-        <div class="aerotwin-badge">
-            SCIENTIFIC MACHINE LEARNING
+        .hero {
+            background: linear-gradient(135deg, #10243e, #075985, #0891b2);
+            padding: 55px 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+
+        .badge {
+            display: inline-block;
+            color: #67e8f9;
+            background: rgba(255,255,255,.12);
+            padding: 10px 22px;
+            border-radius: 30px;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: white;
+            font-size: 55px;
+            margin: 22px 0 10px;
+        }
+
+        h2 {
+            color: #e0f2fe;
+            font-size: 22px;
+        }
+
+        p {
+            color: #dbeafe;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            color: #67e8f9;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+    </style>
+    </head>
+
+    <body>
+        <div class="hero">
+            <div class="badge">SCIENTIFIC MACHINE LEARNING</div>
+
+            <h1>✈ AeroTwin</h1>
+
+            <h2>3D Thermal Digital Twin</h2>
+
+            <p>
+                Physics-Informed Neural Network Based Thermal Simulation
+                <br>
+                Intelligent Thermal Prediction &amp; 3D Blade Visualization
+            </p>
+
+            <div class="footer">
+                AEROSPACE ENGINEERING |
+                PINN TECHNOLOGY |
+                THERMAL SIMULATION
+            </div>
         </div>
-
-        <div class="aerotwin-title">
-            AeroTwin
-        </div>
-
-        <div class="aerotwin-subtitle">
-            Physics-Informed Neural Network based
-            Thermal Digital Twin for Aerospace Engineering.
-            Explore intelligent thermal prediction,
-            3D blade visualization and physics-based analysis.
-        </div>
-
-        <div class="aerotwin-footer">
-            AEROSPACE ENGINEERING  |  PINN TECHNOLOGY  |
-            THERMAL SIMULATION
-        </div>
-
-    </div>
-    """, unsafe_allow_html=True)
+    </body>
+    </html>
+    """, height=400, scrolling=False)

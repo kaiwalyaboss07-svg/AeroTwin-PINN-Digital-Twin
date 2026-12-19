@@ -32,7 +32,7 @@ MODEL_PATH = ARTIFACTS / "aerotwin_pinn.pt"
 METRICS_PATH = ARTIFACTS / "metrics.json"
 HISTORY_PATH = ARTIFACTS / "training_history.json"
 
-st.title("AeroTwin | 3D Thermal Digital Twin")
+
 st.caption(
     "Physics-Informed Neural Network prototype • 2-D transient heat equation "
     "mapped onto an illustrative 3-D blade geometry"
@@ -325,3 +325,406 @@ st.download_button(
 )
 render_thermal_monitoring(model, device)
 render_thermal_anomaly_detection(model, device)
+
+# ============================================================
+# ADVANCED THERMAL ANALYTICS DATA PREPARATION
+# ============================================================
+
+# Reuse the existing PINN field calculated earlier
+x = axis
+y = axis
+z = field
+
+# Ensure temperature field has correct dimensions
+z = np.asarray(z, dtype=np.float32).reshape(
+    resolution,
+    resolution
+)
+
+# Generate coordinate grids
+xx, yy = np.meshgrid(x, y)
+
+# Calculate thermal performance metrics
+thermal_max = float(np.max(z))
+thermal_min = float(np.min(z))
+thermal_average = float(np.mean(z))
+thermal_std = float(np.std(z))
+
+# Identify maximum temperature location
+thermal_hotspot_index = np.unravel_index(
+    np.argmax(z),
+    z.shape
+)
+
+thermal_hotspot_x = float(x[thermal_hotspot_index[1]])
+thermal_hotspot_y = float(y[thermal_hotspot_index[0]])
+
+# ============================================================
+# ADVANCED THERMAL ANALYTICS MODULE
+# ============================================================
+
+st.divider()
+
+st.header("🔥 Advanced Thermal Analytics")
+
+st.caption(
+    "Real-time analysis of PINN predicted temperature fields, "
+    "thermal hotspots and spatial temperature variations."
+)
+
+# ------------------------------------------------------------
+# 1. THERMAL STATISTICS
+# ------------------------------------------------------------
+
+st.subheader("Thermal Performance Overview")
+
+max_temp = float(np.max(z))
+min_temp = float(np.min(z))
+avg_temp = float(np.mean(z))
+std_temp = float(np.std(z))
+
+hot_y_idx, hot_x_idx = np.unravel_index(
+    np.argmax(z), z.shape
+)
+
+hotspot_x = float(x[hot_x_idx])
+hotspot_y = float(y[hot_y_idx])
+
+m1, m2, m3, m4 = st.columns(4)
+
+m1.metric(
+    "Maximum Temperature",
+    f"{max_temp:.5f}"
+)
+
+m2.metric(
+    "Minimum Temperature",
+    f"{min_temp:.5f}"
+)
+
+m3.metric(
+    "Average Temperature",
+    f"{avg_temp:.5f}"
+)
+
+m4.metric(
+    "Temperature Variation",
+    f"{std_temp:.5f}"
+)
+
+# ------------------------------------------------------------
+# 2. HOTSPOT DETECTION
+# ------------------------------------------------------------
+
+st.divider()
+
+st.subheader("📍 Automatic Hotspot Detection")
+
+threshold = st.slider(
+    "Thermal Warning Threshold",
+    min_value=0.10,
+    max_value=1.00,
+    value=0.75,
+    step=0.05,
+    help="User-defined threshold in normalized temperature units."
+)
+
+hotspot_mask = z >= threshold
+
+hotspot_count = int(np.sum(hotspot_mask))
+
+total_points = int(z.size)
+
+hotspot_percentage = (
+    hotspot_count / total_points
+) * 100
+
+h1, h2, h3 = st.columns(3)
+
+h1.metric(
+    "Hotspot Coordinates",
+    f"({hotspot_x:.2f}, {hotspot_y:.2f})"
+)
+
+h2.metric(
+    "High Temperature Points",
+    hotspot_count
+)
+
+h3.metric(
+    "Affected Area",
+    f"{hotspot_percentage:.2f}%"
+)
+
+if max_temp >= threshold:
+
+    st.error(
+        "Thermal Alert: Predicted temperature exceeds "
+        "the configured warning threshold."
+    )
+
+else:
+
+    st.success(
+        "Thermal Status: Maximum predicted temperature "
+        "is below the configured threshold."
+    )
+
+# ------------------------------------------------------------
+# 3. HOTSPOT VISUALIZATION
+# ------------------------------------------------------------
+
+st.subheader("Thermal Hotspot Distribution")
+
+hotspot_fig = go.Figure()
+
+hotspot_fig.add_trace(
+    go.Heatmap(
+        x=x,
+        y=y,
+        z=z,
+        colorscale="Inferno",
+        colorbar=dict(title="Normalized T")
+    )
+)
+
+hotspot_fig.add_trace(
+    go.Scatter(
+        x=[hotspot_x],
+        y=[hotspot_y],
+        mode="markers",
+        marker=dict(
+            symbol="x",
+            size=16,
+            color="cyan",
+            line=dict(width=3)
+        ),
+        name="Maximum Temperature Location"
+    )
+)
+
+hotspot_fig.update_layout(
+    title="Automatic Thermal Hotspot Mapping",
+    xaxis_title="X Coordinate",
+    yaxis_title="Y Coordinate",
+    height=480,
+    template="plotly_dark",
+    margin=dict(l=20, r=20, t=60, b=20)
+)
+
+st.plotly_chart(
+    hotspot_fig,
+    use_container_width=True
+)
+
+# ------------------------------------------------------------
+# 4. TEMPERATURE CROSS-SECTION ANALYSIS
+# ------------------------------------------------------------
+
+st.divider()
+
+st.subheader("📈 Temperature Cross-Section Analysis")
+
+section_y = st.slider(
+    "Select Y Coordinate",
+    min_value=0.0,
+    max_value=1.0,
+    value=0.50,
+    step=0.01,
+    key="thermal_section_y"
+)
+
+section_idx = int(
+    np.argmin(np.abs(y - section_y))
+)
+
+section_values = z[section_idx, :]
+
+cross_section_fig = go.Figure()
+
+cross_section_fig.add_trace(
+    go.Scatter(
+        x=x,
+        y=section_values,
+        mode="lines+markers",
+        name="Temperature Profile",
+        line=dict(
+            width=3,
+            color="#22D3EE"
+        ),
+        marker=dict(size=5)
+    )
+)
+
+cross_section_fig.add_hline(
+    y=threshold,
+    line_dash="dash",
+    line_color="red",
+    annotation_text="Warning Threshold"
+)
+
+cross_section_fig.update_layout(
+    title=f"Temperature Profile at Y = {section_y:.2f}",
+    xaxis_title="X Coordinate",
+    yaxis_title="Normalized Temperature",
+    template="plotly_dark",
+    height=400
+)
+
+st.plotly_chart(
+    cross_section_fig,
+    use_container_width=True
+)
+
+# ------------------------------------------------------------
+# 5. TIME-BASED THERMAL COMPARISON
+# ------------------------------------------------------------
+
+st.divider()
+
+st.subheader("⏱️ Thermal Evolution Comparison")
+
+comparison_time = st.slider(
+    "Select Reference Time",
+    min_value=0.0,
+    max_value=1.0,
+    value=round(max(0.0, time_value - 0.20), 2),
+    step=0.02,
+    key="comparison_time"
+)
+
+comparison_grid = np.column_stack([
+    xx.ravel(),
+    yy.ravel(),
+    np.full(xx.size, comparison_time)
+]).astype(np.float32)
+
+with torch.no_grad():
+
+    comparison_z = model(
+        torch.tensor(
+            comparison_grid,
+            device=device
+        )
+    ).cpu().numpy().reshape(
+        resolution,
+        resolution
+    )
+
+temperature_difference = z - comparison_z
+
+difference_fig = go.Figure(
+    data=[
+        go.Heatmap(
+            x=x,
+            y=y,
+            z=temperature_difference,
+            colorscale="RdBu",
+            zmid=0,
+            colorbar=dict(
+                title="Temperature Difference"
+            )
+        )
+    ]
+)
+
+difference_fig.update_layout(
+    title=(
+        f"Thermal Difference: "
+        f"t={time_value:.2f} vs t={comparison_time:.2f}"
+    ),
+    xaxis_title="X Coordinate",
+    yaxis_title="Y Coordinate",
+    template="plotly_dark",
+    height=450
+)
+
+st.plotly_chart(
+    difference_fig,
+    use_container_width=True
+)
+
+# ------------------------------------------------------------
+# 6. THERMAL DATA EXPORT
+# ------------------------------------------------------------
+
+st.divider()
+
+st.subheader("📥 Thermal Data Export")
+
+thermal_dataframe = pd.DataFrame({
+    "X_Coordinate": xx.ravel(),
+    "Y_Coordinate": yy.ravel(),
+    "Time": np.full(xx.size, time_value),
+    "Normalized_Temperature": z.ravel()
+})
+
+st.dataframe(
+    thermal_dataframe.head(10),
+    use_container_width=True,
+    hide_index=True
+)
+
+csv_data = thermal_dataframe.to_csv(
+    index=False
+).encode("utf-8")
+
+st.download_button(
+    label="Download Complete Thermal Dataset",
+    data=csv_data,
+    file_name="aerotwin_thermal_analysis.csv",
+    mime="text/csv",
+    use_container_width=True
+)
+
+# ------------------------------------------------------------
+# 7. THERMAL ANALYSIS SUMMARY
+# ------------------------------------------------------------
+
+st.divider()
+
+st.subheader("📋 Thermal Analysis Report")
+
+report_data = {
+    "Parameter": [
+        "Simulation Time",
+        "Maximum Temperature",
+        "Minimum Temperature",
+        "Average Temperature",
+        "Temperature Standard Deviation",
+        "Hotspot X Coordinate",
+        "Hotspot Y Coordinate",
+        "Warning Threshold",
+        "High Temperature Points",
+        "Affected Area Percentage"
+    ],
+
+    "Value": [
+        f"{time_value:.3f}",
+        f"{max_temp:.6f}",
+        f"{min_temp:.6f}",
+        f"{avg_temp:.6f}",
+        f"{std_temp:.6f}",
+        f"{hotspot_x:.3f}",
+        f"{hotspot_y:.3f}",
+        f"{threshold:.3f}",
+        str(hotspot_count),
+        f"{hotspot_percentage:.2f}%"
+    ]
+}
+
+report_dataframe = pd.DataFrame(report_data)
+
+st.dataframe(
+    report_dataframe,
+    use_container_width=True,
+    hide_index=True
+)
+
+st.success(
+    "Advanced thermal analysis completed successfully."
+)
+
+# ============================================================
+# END OF ADVANCED THERMAL ANALYTICS MODULE
+# ============================================================
