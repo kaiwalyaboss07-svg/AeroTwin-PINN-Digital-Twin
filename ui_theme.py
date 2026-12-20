@@ -75,41 +75,45 @@ def apply_aerotwin_theme():
 
 def render_aerotwin_header():
 
-    st.markdown("""
+    import textwrap
+
+    header_html = textwrap.dedent("""
     <div style="
-        background:linear-gradient(120deg,#103b60,#087f9c);
-        padding:45px 25px;
-        border-radius:18px;
-        text-align:center;
-        margin-bottom:30px;
-        border:1px solid #2585b5;
+        background: linear-gradient(120deg, #103b60, #087f9c);
+        padding: 55px 25px;
+        border-radius: 18px;
+        text-align: center;
+        margin-bottom: 30px;
+        border: 1px solid #2585b5;
     ">
 
         <div style="
-            color:#67e8f9;
-            font-size:13px;
-            font-weight:bold;
-            letter-spacing:3px;
+            color: #67e8f9;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
         ">
             SCIENTIFIC MACHINE LEARNING
         </div>
 
         <h1 style="
-            color:white;
-            font-size:50px;
-            margin:20px 0;
+            color: white;
+            font-size: 50px;
+            font-weight: 800;
+            margin: 20px 0;
         ">
             ✈ AeroTwin
         </h1>
 
-        <h2 style="color:#e0f2fe;">
+        <h2 style="color: #e0f2fe;">
             3D Thermal Digital Twin
         </h2>
 
         <p style="
-            color:#dbeafe;
-            font-size:16px;
-            line-height:1.8;
+            color: #dbeafe;
+            font-size: 16px;
+            line-height: 1.8;
         ">
             Physics-Informed Neural Network Based Thermal Simulation
             <br>
@@ -117,19 +121,19 @@ def render_aerotwin_header():
         </p>
 
         <div style="
-            color:#67e8f9;
-            font-size:12px;
-            font-weight:bold;
-            letter-spacing:2px;
-            margin-top:25px;
+            color: #67e8f9;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 25px;
         ">
-            AEROSPACE ENGINEERING |
-            PINN TECHNOLOGY |
-            THERMAL SIMULATION
+            AEROSPACE ENGINEERING | PINN TECHNOLOGY | THERMAL SIMULATION
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """)
+
+    st.markdown(header_html, unsafe_allow_html=True)
 
 
 def apply_professional_theme():
