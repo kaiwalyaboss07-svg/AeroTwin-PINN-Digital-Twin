@@ -24,7 +24,7 @@ st.set_page_config(
     page_icon="✈️",
     layout="wide",
 )
-apply_professional_theme()
+apply_aerotwin_theme()
 apply_aerotwin_theme()
 render_aerotwin_header()
 
