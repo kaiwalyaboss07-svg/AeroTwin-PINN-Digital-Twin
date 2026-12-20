@@ -19,6 +19,33 @@ from thermal_anomaly import render_thermal_anomaly_detection
 from ui_theme import apply_aerotwin_theme, render_aerotwin_header
 from ui_theme import apply_aerotwin_theme, render_aerotwin_header
 
+def render_professional_footer():
+    st.markdown("""
+    <div style="
+        margin-top: 50px;
+        padding: 30px;
+        text-align: center;
+        background: linear-gradient(135deg, #10243a, #075985);
+        border-radius: 15px;
+        border: 1px solid #164e63;
+    ">
+        <h3 style="color: #ffffff; margin-bottom: 10px;">
+            ✈ AeroTwin
+        </h3>
+        <p style="color: #bae6fd; font-size: 14px;">
+            Physics-Informed Neural Network Based Thermal Digital Twin
+        </p>
+        <p style="color: #67e8f9; font-size: 12px;">
+            AEROSPACE ENGINEERING |
+            PINN TECHNOLOGY |
+            THERMAL SIMULATION
+        </p>
+        <p style="color: #94a3b8; font-size: 11px;">
+            © 2026 AeroTwin. Research Prototype.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
 st.set_page_config(
     page_title="AeroTwin | 3D Thermal Digital Twin",
     page_icon="✈️",
