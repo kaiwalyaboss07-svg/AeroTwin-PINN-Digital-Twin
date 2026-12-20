@@ -5,3 +5,4 @@ plotly>=5.19,<7
 streamlit>=1.32,<2
 torch>=2.2,<3
 plotly
+streamlit>=1.33.0

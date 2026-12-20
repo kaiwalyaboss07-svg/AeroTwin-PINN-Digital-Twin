@@ -75,10 +75,10 @@ def apply_aerotwin_theme():
 
 def render_aerotwin_header():
 
-    import textwrap
-
-    header_html = textwrap.dedent("""
+    st.html("""
     <div style="
+        width: 100%;
+        box-sizing: border-box;
         background: linear-gradient(120deg, #103b60, #087f9c);
         padding: 55px 25px;
         border-radius: 18px;
@@ -127,13 +127,13 @@ def render_aerotwin_header():
             letter-spacing: 2px;
             margin-top: 25px;
         ">
-            AEROSPACE ENGINEERING | PINN TECHNOLOGY | THERMAL SIMULATION
+            AEROSPACE ENGINEERING |
+            PINN TECHNOLOGY |
+            THERMAL SIMULATION
         </div>
 
     </div>
     """)
-
-    st.markdown(header_html, unsafe_allow_html=True)
 
 
 def apply_professional_theme():
