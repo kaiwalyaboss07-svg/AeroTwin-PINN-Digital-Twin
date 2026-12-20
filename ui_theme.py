@@ -253,3 +253,41 @@ def render_professional_footer():
         © 2026 AeroTwin Research Project
     </div>
     """, unsafe_allow_html=True)
+    def apply_aerotwin_theme():
+    apply_professional_theme()
+
+
+def render_aerotwin_header():
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg,#103b60,#087f9c);
+        padding: 35px;
+        border-radius: 16px;
+        text-align: center;
+        margin-bottom: 25px;
+        border: 1px solid #2585b5;
+    ">
+        <div style="
+            color:#67e8f9;
+            font-size:13px;
+            font-weight:bold;
+            letter-spacing:3px;
+        ">
+            SCIENTIFIC MACHINE LEARNING
+        </div>
+
+        <h1 style="color:white;font-size:48px;">
+            ✈ AeroTwin
+        </h1>
+
+        <h3 style="color:#e0f2fe;">
+            3D Thermal Digital Twin
+        </h3>
+
+        <p style="color:#dbeafe;">
+            Physics-Informed Neural Network Based Thermal Simulation
+            <br>
+            Intelligent Thermal Prediction | 3D Blade Visualization
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
