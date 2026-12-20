@@ -17,7 +17,6 @@ from turbine_geometry import build_blade_surface, map_temperature_to_blade
 from thermal_monitoring import render_thermal_monitoring
 from thermal_anomaly import render_thermal_anomaly_detection
 from ui_theme import apply_aerotwin_theme, render_aerotwin_header
-from ui_theme import apply_aerotwin_theme, render_aerotwin_header
 
 def render_professional_footer():
     st.markdown("""
@@ -51,7 +50,6 @@ st.set_page_config(
     page_icon="✈️",
     layout="wide",
 )
-apply_aerotwin_theme()
 apply_aerotwin_theme()
 render_aerotwin_header()
 
