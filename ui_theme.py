@@ -1,284 +1,237 @@
-"""
-AeroTwin Professional UI Design System
-Modern aerospace engineering dashboard theme.
-"""
-
 import streamlit as st
 
 
-def apply_aerotwin_theme():
+def apply_professional_theme():
 
     st.markdown("""
     <style>
 
-    /* ==================================
-       GLOBAL DESIGN SYSTEM
-    ================================== */
-
-    :root {
-        --background: #080F1C;
-        --surface: #111D30;
-        --surface-light: #17263B;
-        --border: #263A52;
-        --primary: #22D3EE;
-        --secondary: #38BDF8;
-        --text: #F1F5F9;
-        --muted: #94A3B8;
-    }
-
+    /* Main application */
     .stApp {
-        background: var(--background);
-        color: var(--text);
-        font-family: 'Inter', sans-serif;
+        background: linear-gradient(
+            135deg,
+            #07111f 0%,
+            #0b1729 55%,
+            #101f35 100%
+        );
+        color: #e8f0fc;
     }
 
-    [data-testid="stHeader"] {
-        background: rgba(8, 15, 28, 0.95);
-    }
-
+    /* Main content area */
     .block-container {
         max-width: 1500px;
         padding-top: 2rem;
         padding-bottom: 3rem;
     }
 
-    /* ==================================
-       SIDEBAR DESIGN
-    ================================== */
-
+    /* Sidebar */
     section[data-testid="stSidebar"] {
-        background: #0D1929;
-        border-right: 1px solid var(--border);
+        background: linear-gradient(
+            180deg,
+            #101f32,
+            #0b1423
+        );
+        border-right: 1px solid #243b55;
     }
 
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {
-        color: var(--text);
+        color: #ffffff;
         font-weight: 700;
     }
 
-    section[data-testid="stSidebar"] p {
-        color: var(--muted);
-    }
-
-    section[data-testid="stSidebar"] .stSlider {
-        padding-top: 8px;
-        padding-bottom: 12px;
-    }
-
-    /* ==================================
-       MAIN HEADINGS
-    ================================== */
-
+    /* Main headings */
     h1 {
-        color: var(--text) !important;
+        color: #f1f6ff !important;
         font-weight: 800 !important;
-        letter-spacing: -1.2px;
+        letter-spacing: -1px;
     }
 
-    h2, h3 {
-        color: #E2E8F0 !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.4px;
+    h2 {
+        color: #e5efff !important;
+        font-weight: 750 !important;
     }
 
-    p {
-        color: #CBD5E1;
+    h3 {
+        color: #c8dcf5 !important;
+        font-weight: 650 !important;
     }
 
-    /* ==================================
-       DASHBOARD HERO
-    ================================== */
-
-    .aerotwin-hero {
-        background:
-            linear-gradient(
-                120deg,
-                #10243B 0%,
-                #142F49 55%,
-                #0D3B4B 100%
-            );
-
-        border: 1px solid #28516A;
-        border-radius: 18px;
-
-        padding: 32px 36px;
-        margin-bottom: 28px;
-
-        position: relative;
-        overflow: hidden;
+    /* Paragraphs */
+    p, label {
+        color: #b8c8dc;
     }
 
-    .aerotwin-badge {
-        display: inline-block;
-        background: rgba(34, 211, 238, 0.12);
-        border: 1px solid rgba(34, 211, 238, 0.35);
-
-        color: #67E8F9;
-        padding: 6px 13px;
-        border-radius: 30px;
-
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-        margin-bottom: 16px;
+    /* Metric cards */
+    div[data-testid="stMetric"] {
+        background: linear-gradient(
+            145deg,
+            #172b43,
+            #102137
+        );
+        border: 1px solid #294766;
+        padding: 22px;
+        border-radius: 15px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.20);
+        transition: all 0.25s ease;
     }
 
-    .aerotwin-title {
-        font-size: 36px;
-        font-weight: 800;
-        color: #F8FAFC;
-
-        letter-spacing: -1.5px;
-        margin-bottom: 8px;
+    div[data-testid="stMetric"]:hover {
+        border-color: #38bdf8;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(14,165,233,0.12);
     }
 
-    .aerotwin-subtitle {
-        color: #B6C9DC;
-        font-size: 15px;
-        line-height: 1.7;
-        max-width: 850px;
-    }
-
-    .aerotwin-footer {
-        color: #64748B;
-        font-size: 12px;
-        margin-top: 18px;
-    }
-
-    /* ==================================
-       METRIC CARDS
-    ================================== */
-
-    [data-testid="stMetric"] {
-        background: var(--surface);
-
-        border: 1px solid var(--border);
-        border-radius: 14px;
-
-        padding: 19px 20px;
-        transition: 0.2s ease;
-    }
-
-    [data-testid="stMetric"]:hover {
-        border-color: var(--primary);
-        transform: translateY(-2px);
-    }
-
-    [data-testid="stMetricLabel"] {
-        color: var(--muted) !important;
-        font-size: 13px;
-    }
-
-    [data-testid="stMetricValue"] {
-        color: #67E8F9 !important;
-        font-size: 27px;
-        font-weight: 750;
-    }
-
-    /* ==================================
-       BUTTON DESIGN
-    ================================== */
-
-    .stButton button,
-    .stDownloadButton button {
-        border-radius: 9px;
-        border: 1px solid #28516A;
-
-        background: #12324A;
-        color: #67E8F9;
-
-        font-weight: 650;
-        transition: 0.2s ease;
-    }
-
-    .stButton button:hover,
-    .stDownloadButton button:hover {
-        background: #16465D;
-        border-color: var(--primary);
-        color: white;
-    }
-
-    /* ==================================
-       INPUT CONTROLS
-    ================================== */
-
-    .stSlider label,
-    .stSelectbox label,
-    .stNumberInput label {
-        color: #CBD5E1 !important;
+    div[data-testid="stMetricLabel"] {
+        color: #a9bfd9 !important;
         font-weight: 600;
     }
 
-    input, textarea {
-        background: var(--surface) !important;
-        color: white !important;
+    div[data-testid="stMetricValue"] {
+        color: #ffffff !important;
+        font-weight: 800;
     }
 
-    /* ==================================
-       EXPANDERS AND CONTAINERS
-    ================================== */
-
-    [data-testid="stExpander"] {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
+    /* Buttons */
+    .stButton > button {
+        background: linear-gradient(
+            100deg,
+            #0879c9,
+            #06a6b7
+        );
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 22px;
+        font-weight: 700;
+        transition: all 0.25s ease;
     }
 
-    [data-testid="stDataFrame"] {
-        border: 1px solid var(--border);
+    .stButton > button:hover {
+        background: linear-gradient(
+            100deg,
+            #0695ed,
+            #10c4ce
+        );
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 16px rgba(0,160,220,0.25);
+    }
+
+    /* Download buttons */
+    .stDownloadButton > button {
+        background: #173650;
+        color: #e5f5ff;
+        border: 1px solid #2585b5;
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    /* Input fields */
+    .stSelectbox div[data-baseweb="select"],
+    .stTextInput input,
+    .stNumberInput input {
+        background-color: #14263b;
+        border-radius: 8px;
+        border-color: #34516d;
+        color: white;
+    }
+
+    /* Sliders */
+    .stSlider {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    /* Expanders */
+    div[data-testid="stExpander"] {
+        background: #12243a;
+        border: 1px solid #294766;
         border-radius: 12px;
         overflow: hidden;
     }
 
-    hr {
-        border-color: var(--border);
-        margin-top: 25px;
-        margin-bottom: 25px;
+    /* Dataframes */
+    div[data-testid="stDataFrame"] {
+        border: 1px solid #294766;
+        border-radius: 12px;
+        overflow: hidden;
     }
 
-    /* ==================================
-       ALERTS
-    ================================== */
-
-    [data-testid="stAlert"] {
-        border-radius: 11px;
-        border: 1px solid var(--border);
-    }
-
-    /* ==================================
-       CHARTS
-    ================================== */
-
-    [data-testid="stPlotlyChart"] {
-        background: var(--surface);
-        border: 1px solid var(--border);
+    /* Plotly charts */
+    div[data-testid="stPlotlyChart"] {
+        background: #101f32;
+        border: 1px solid #263f5b;
         border-radius: 14px;
-
-        padding: 10px;
+        padding: 12px;
+        margin-top: 12px;
+        margin-bottom: 18px;
     }
 
-    /* ==================================
-       RESPONSIVE DESIGN
-    ================================== */
+    /* Information boxes */
+    div[data-testid="stAlert"] {
+        border-radius: 10px;
+        border: 1px solid #34516d;
+    }
 
+    /* Section separators */
+    hr {
+        border: none;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            #315574,
+            transparent
+        );
+        margin-top: 35px;
+        margin-bottom: 35px;
+    }
+
+    /* Links */
+    a {
+        color: #38bdf8 !important;
+    }
+
+    /* Professional footer */
+    .aerotwin-footer {
+        text-align: center;
+        padding: 25px 15px;
+        margin-top: 45px;
+        border-top: 1px solid #294766;
+        color: #829bb8;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .aerotwin-footer strong {
+        color: #38bdf8;
+    }
+
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Responsive layout */
     @media (max-width: 768px) {
 
         .block-container {
-            padding: 1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
         }
 
-        .aerotwin-hero {
-            padding: 22px;
+        h1 {
+            font-size: 27px !important;
         }
 
-        .aerotwin-title {
-            font-size: 27px;
+        h2 {
+            font-size: 22px !important;
         }
 
-        [data-testid="stMetricValue"] {
-            font-size: 21px;
+        div[data-testid="stMetric"] {
+            padding: 12px;
         }
     }
 
@@ -286,87 +239,17 @@ def apply_aerotwin_theme():
     """, unsafe_allow_html=True)
 
 
-def render_aerotwin_header():
-    import streamlit.components.v1 as components
+def render_professional_footer():
 
-    components.html("""
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: transparent;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #10243e, #075985, #0891b2);
-            padding: 55px 25px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid #38bdf8;
-            box-shadow: 0 10px 30px rgba(0,0,0,.25);
-        }
-
-        .badge {
-            display: inline-block;
-            color: #67e8f9;
-            background: rgba(255,255,255,.12);
-            padding: 10px 22px;
-            border-radius: 30px;
-            letter-spacing: 3px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        h1 {
-            color: white;
-            font-size: 55px;
-            margin: 22px 0 10px;
-        }
-
-        h2 {
-            color: #e0f2fe;
-            font-size: 22px;
-        }
-
-        p {
-            color: #dbeafe;
-            font-size: 16px;
-            line-height: 1.8;
-        }
-
-        .footer {
-            color: #67e8f9;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-top: 25px;
-            font-weight: bold;
-        }
-    </style>
-    </head>
-
-    <body>
-        <div class="hero">
-            <div class="badge">SCIENTIFIC MACHINE LEARNING</div>
-
-            <h1>✈ AeroTwin</h1>
-
-            <h2>3D Thermal Digital Twin</h2>
-
-            <p>
-                Physics-Informed Neural Network Based Thermal Simulation
-                <br>
-                Intelligent Thermal Prediction &amp; 3D Blade Visualization
-            </p>
-
-            <div class="footer">
-                AEROSPACE ENGINEERING |
-                PINN TECHNOLOGY |
-                THERMAL SIMULATION
-            </div>
-        </div>
-    </body>
-    </html>
-    """, height=400, scrolling=False)
+    st.markdown("""
+    <div class="aerotwin-footer">
+        <strong>✈ AeroTwin</strong>
+        <br><br>
+        PHYSICS-INFORMED NEURAL NETWORK |
+        THERMAL DIGITAL TWIN
+        <br><br>
+        Aerospace Engineering · Scientific Machine Learning
+        <br><br>
+        © 2026 AeroTwin Research Project
+    </div>
+    """, unsafe_allow_html=True)
