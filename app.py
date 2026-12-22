@@ -18,6 +18,7 @@ from thermal_monitoring import render_thermal_monitoring
 from thermal_anomaly import render_thermal_anomaly_detection
 from ui_theme import apply_aerotwin_theme, render_aerotwin_header
 from model_validation import render_model_validation
+from thermal_profile_analysis import render_thermal_profile_analysis
 
 def render_professional_footer():
     st.markdown("""
@@ -758,3 +759,4 @@ st.success(
 # ============================================================
 render_professional_footer()
 render_model_validation(model, device)
+render_thermal_profile_analysis(model, device)
