@@ -18,6 +18,7 @@ from model_validation import render_model_validation
 from thermal_profile_analysis import render_thermal_profile_analysis
 from blade_visualization import create_advanced_blade_figure
 from thermal_gradient_analysis import render_thermal_gradient_analysis
+from simulation_report import render_simulation_report
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -760,8 +761,10 @@ elif page == "Model Validation":
 elif page == "Thermal Profile Analysis":
     st.title("Thermal Profile Analysis")
     render_thermal_profile_analysis(model, device)
+    render_simulation_report(model, device)
 
     render_thermal_gradient_analysis(model, device)
+    
 
 st.divider()
 st.caption("AeroTwin is a research prototype: synthetic 2-D PINN predictions mapped onto illustrative NACA-0012-inspired blade geometry. Not 3-D CFD, measured turbine data, or validated for operational decisions.")
