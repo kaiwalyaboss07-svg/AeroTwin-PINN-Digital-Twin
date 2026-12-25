@@ -19,6 +19,7 @@ from thermal_profile_analysis import render_thermal_profile_analysis
 from blade_visualization import create_advanced_blade_figure
 from thermal_gradient_analysis import render_thermal_gradient_analysis
 from simulation_report import render_simulation_report
+from thermal_sensitivity import render_thermal_sensitivity
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -764,6 +765,7 @@ elif page == "Thermal Profile Analysis":
     render_simulation_report(model, device)
 
     render_thermal_gradient_analysis(model, device)
+    render_thermal_sensitivity(model, device)
     
 
 st.divider()
