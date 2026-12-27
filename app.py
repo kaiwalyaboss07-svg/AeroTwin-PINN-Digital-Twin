@@ -21,6 +21,7 @@ from thermal_gradient_analysis import render_thermal_gradient_analysis
 from simulation_report import render_simulation_report
 from thermal_sensitivity import render_thermal_sensitivity
 from thermal_cross_section import render_thermal_cross_section
+from inference_performance import render_inference_performance
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -768,6 +769,7 @@ elif page == "Thermal Profile Analysis":
     render_thermal_gradient_analysis(model, device)
     render_thermal_sensitivity(model, device)
     render_thermal_cross_section(model, device)
+    render_inference_performance(model, device)
     
 
 st.divider()
