@@ -22,6 +22,7 @@ from simulation_report import render_simulation_report
 from thermal_sensitivity import render_thermal_sensitivity
 from thermal_cross_section import render_thermal_cross_section
 from inference_performance import render_inference_performance
+from training_experiment_history import record_training_experiment, render_training_experiment_history
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -40,7 +41,7 @@ with st.sidebar:
         "3D Digital Twin", "2D PINN Field & Prediction", "Scientific Validation",
         "Physics Audit", "Training Analytics", "Advanced Thermal Analytics",
         "Thermal Monitoring", "Anomaly Detection", "Model Validation",
-        "Thermal Profile Analysis", "Model Training"
+        "Thermal Profile Analysis", "Model Training", "Training Experiment History"
     ], index=0)
     st.divider()
     st.caption(f"Compute device: **{device.upper()}**")
@@ -53,6 +54,12 @@ if page == "Model Training":
     if st.button("Train / retrain PINN", type="primary", use_container_width=True):
         with st.spinner("Training PINN and estimating thermal diffusivity..."):
             _, result = train(epochs=epochs, n_collocation=collocation)
+            record_training_experiment(
+                epochs=epochs,
+                collocation_points=collocation,
+                result=result,
+                metrics_path=METRICS_PATH,
+            )
         st.success(f"Training finished. Estimated alpha: {result['estimated_alpha']:.5f}")
         st.rerun()
     st.stop()
@@ -771,6 +778,11 @@ elif page == "Thermal Profile Analysis":
     render_thermal_cross_section(model, device)
     render_inference_performance(model, device)
     
+
+elif page == "Training Experiment History":
+    st.title("Training Experiment History")
+    render_training_experiment_history()
+
 
 st.divider()
 st.caption("AeroTwin is a research prototype: synthetic 2-D PINN predictions mapped onto illustrative NACA-0012-inspired blade geometry. Not 3-D CFD, measured turbine data, or validated for operational decisions.")
