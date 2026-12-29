@@ -23,6 +23,7 @@ from thermal_sensitivity import render_thermal_sensitivity
 from thermal_cross_section import render_thermal_cross_section
 from inference_performance import render_inference_performance
 from training_experiment_history import record_training_experiment, render_training_experiment_history
+from boundary_condition_analysis import render_boundary_condition_analysis
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -41,7 +42,7 @@ with st.sidebar:
         "3D Digital Twin", "2D PINN Field & Prediction", "Scientific Validation",
         "Physics Audit", "Training Analytics", "Advanced Thermal Analytics",
         "Thermal Monitoring", "Anomaly Detection", "Model Validation",
-        "Thermal Profile Analysis", "Model Training", "Training Experiment History"
+        "Thermal Profile Analysis", "Model Training", "Training Experiment History", "Boundary Condition Analysis"
     ], index=0)
     st.divider()
     st.caption(f"Compute device: **{device.upper()}**")
@@ -782,6 +783,10 @@ elif page == "Thermal Profile Analysis":
 elif page == "Training Experiment History":
     st.title("Training Experiment History")
     render_training_experiment_history()
+
+elif page == "Boundary Condition Analysis":
+    st.title("Boundary Condition Analysis")
+    render_boundary_condition_analysis(model, device)
 
 
 st.divider()
