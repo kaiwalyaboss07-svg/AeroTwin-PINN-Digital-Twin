@@ -26,6 +26,7 @@ from training_experiment_history import record_training_experiment, render_train
 from boundary_condition_analysis import render_boundary_condition_analysis
 from thermal_hotspot_tracking import render_thermal_hotspot_tracking
 from thermal_uniformity_analysis import render_thermal_uniformity_analysis
+from thermal_isotherm_analysis import render_thermal_isotherm_analysis
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -44,7 +45,7 @@ with st.sidebar:
         "3D Digital Twin", "2D PINN Field & Prediction", "Scientific Validation",
         "Physics Audit", "Training Analytics", "Advanced Thermal Analytics",
         "Thermal Monitoring", "Anomaly Detection", "Model Validation",
-        "Thermal Profile Analysis", "Model Training", "Training Experiment History", "Boundary Condition Analysis", "Hotspot Tracking", "Thermal Uniformity Analysis"
+        "Thermal Profile Analysis", "Model Training", "Training Experiment History", "Boundary Condition Analysis", "Hotspot Tracking", "Thermal Uniformity Analysis", "Thermal Isotherm Analysis"
     ], index=0)
     st.divider()
     st.caption(f"Compute device: **{device.upper()}**")
@@ -797,6 +798,10 @@ elif page == "Hotspot Tracking":
 elif page == "Thermal Uniformity Analysis":
     st.title("Thermal Uniformity Analysis")
     render_thermal_uniformity_analysis(model, device)
+
+elif page == "Thermal Isotherm Analysis":
+    st.title("Thermal Isotherm Analysis")
+    render_thermal_isotherm_analysis(model, device)
 
 
 st.divider()
