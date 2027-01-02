@@ -17,6 +17,7 @@ from ui_theme import apply_aerotwin_theme
 from model_validation import render_model_validation
 from thermal_profile_analysis import render_thermal_profile_analysis
 from blade_visualization import create_advanced_blade_figure
+from turbine_rotor_visualization import render_turbine_rotor
 from thermal_gradient_analysis import render_thermal_gradient_analysis
 from simulation_report import render_simulation_report
 from thermal_sensitivity import render_thermal_sensitivity
@@ -27,6 +28,7 @@ from boundary_condition_analysis import render_boundary_condition_analysis
 from thermal_hotspot_tracking import render_thermal_hotspot_tracking
 from thermal_uniformity_analysis import render_thermal_uniformity_analysis
 from thermal_isotherm_analysis import render_thermal_isotherm_analysis
+from thermal_stress_risk import render_thermal_stress_risk
 
 
 st.set_page_config(page_title="AeroTwin | 3D Thermal Digital Twin", page_icon="✈️", layout="wide")
@@ -45,7 +47,7 @@ with st.sidebar:
         "3D Digital Twin", "2D PINN Field & Prediction", "Scientific Validation",
         "Physics Audit", "Training Analytics", "Advanced Thermal Analytics",
         "Thermal Monitoring", "Anomaly Detection", "Model Validation",
-        "Thermal Profile Analysis", "Model Training", "Training Experiment History", "Boundary Condition Analysis", "Hotspot Tracking", "Thermal Uniformity Analysis", "Thermal Isotherm Analysis"
+        "Thermal Profile Analysis", "Model Training", "Training Experiment History", "Boundary Condition Analysis", "Hotspot Tracking", "Thermal Uniformity Analysis", "Thermal Isotherm Analysis", "Thermal Stress Risk Screening"
     ], index=0)
     st.divider()
     st.caption(f"Compute device: **{device.upper()}**")
@@ -86,110 +88,13 @@ metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
 history = json.loads(HISTORY_PATH.read_text(encoding="utf-8")) if HISTORY_PATH.exists() else []
 
 if page == "3D Digital Twin":
-    st.title("AeroTwin | 3D Thermal Digital Twin")
+    st.title("AeroTwin | Rotating Turbine Rotor Digital Twin")
     st.caption(
-        "Interactive blade visualization • Drag to rotate, "
-        "scroll to zoom, hover to inspect."
+        "Multi-blade turbine rotor assembly with PINN-predicted thermal "
+        "colour mapping and interactive rotation playback."
     )
+    render_turbine_rotor(model, device)
 
-    with st.expander("Blade geometry settings", expanded=True):
-        g1, g2, g3 = st.columns(3)
-
-        with g1:
-            root_chord = st.slider(
-                "Root chord (illustrative metres)", 0.10, 0.30, 0.18, 0.01
-            )
-            span_m = st.slider(
-                "Blade span (illustrative metres)", 0.25, 0.80, 0.50, 0.05
-            )
-
-        with g2:
-            taper = st.slider("Tip / root chord ratio", 0.30, 0.90, 0.55, 0.05)
-            sweep = st.slider("Sweep (illustrative metres)", 0.00, 0.10, 0.035, 0.005)
-
-        with g3:
-            root_twist = st.slider("Root twist (degrees)", 0.0, 50.0, 32.0, 1.0)
-            tip_twist = st.slider("Tip twist (degrees)", -5.0, 25.0, 4.0, 1.0)
-
-    tcol, rcol = st.columns([1, 2])
-
-    with tcol:
-        time_value = st.slider(
-            "Normalized simulation time", 0.0, 1.0, 0.20, 0.02
-        )
-        resolution = st.slider("Geometry resolution", 25, 100, 60, 5)
-
-        show_lower = st.checkbox(
-            "Show lower blade surface", value=True
-        )
-
-        show_wireframe = st.checkbox(
-            "Show blade wireframe", value=False
-        )
-
-        st.caption(
-            "Temperature is dimensionless and mapped from "
-            "normalized chord/span coordinates."
-        )
-
-    with rcol:
-        st.markdown(
-            "**How to read this view:** color represents the PINN-predicted "
-            "normalized temperature. Rotate, zoom and hover over the "
-            "3-D surface to inspect it."
-        )
-
-    geometry = build_blade_surface(
-        chord_points=max(70, resolution),
-        span_points=max(45, int(resolution * 0.75)),
-        root_chord_m=root_chord,
-        tip_chord_ratio=taper,
-        span_m=span_m,
-        root_twist_deg=root_twist,
-        tip_twist_deg=tip_twist,
-        sweep_m=sweep,
-    )
-
-    temperature = map_temperature_to_blade(
-        model, geometry, time_value, device
-    )
-
-    fig3d = create_advanced_blade_figure(
-        geometry=geometry,
-        temperature=temperature,
-        show_lower=show_lower,
-        show_wireframe=show_wireframe,
-        thickness_exaggeration=2.5,
-        height=820,
-    )
-
-    st.plotly_chart(
-        fig3d,
-        use_container_width=True,
-        config={
-            "displaylogo": False,
-            "scrollZoom": True,
-        },
-    )
-
-    # Geometry and field summary
-    s1, s2, s3 = st.columns(3)
-
-    s1.metric(
-        "Maximum mapped normalized T",
-        f"{float(np.max(temperature)):.4f}"
-    )
-    s2.metric(
-        "Minimum mapped normalized T",
-        f"{float(np.min(temperature)):.4f}"
-    )
-    s3.metric("Blade span", f"{span_m:.2f} m")
-
-    st.caption(
-        "Geometry note: this is an illustrative tapered/twisted "
-        "NACA-0012-inspired blade surface. It is not an actual "
-        "turbine blade CAD model."
-    )
 
 elif page == "2D PINN Field & Prediction":
     st.title("2D PINN Field and Point Prediction")
@@ -802,6 +707,9 @@ elif page == "Thermal Uniformity Analysis":
 elif page == "Thermal Isotherm Analysis":
     st.title("Thermal Isotherm Analysis")
     render_thermal_isotherm_analysis(model, device)
+
+elif page == "Thermal Stress Risk Screening":
+    render_thermal_stress_risk(model, device)
 
 
 st.divider()
